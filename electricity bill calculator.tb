@@ -1,0 +1,60 @@
+#include <stdio.h>
+
+float calculateBill(int units) {
+    float bill = 0;
+
+    if (units <= 100) {
+        bill = units * 1.50;
+    }
+    else if (units <= 200) {
+        bill = (100 * 1.50) + ((units - 100) * 2.50);
+    }
+    else if (units <= 500) {
+        bill = (100 * 1.50) + (100 * 2.50) +
+               ((units - 200) * 4.00);
+    }
+    else {
+        bill = (100 * 1.50) + (100 * 2.50) +
+               (300 * 4.00) + ((units - 500) * 6.00);
+    }
+
+    return bill;
+}
+
+int main() {
+    int testUnits[] = {50, 100, 150, 200, 350, 500, 600};
+    float expected[] = {
+        75.00,
+        150.00,
+        275.00,
+        400.00,
+        1000.00,
+        1600.00,
+        2200.00
+    };
+
+    int n = sizeof(testUnits) / sizeof(testUnits[0]);
+    int passed = 0;
+
+    printf("Electricity Bill Calculator - Test Bench\n");
+    printf("-----------------------------------------\n");
+
+    for (int i = 0; i < n; i++) {
+        float result = calculateBill(testUnits[i]);
+
+        printf("Units: %d | Expected: %.2f | Result: %.2f",
+               testUnits[i], expected[i], result);
+
+        if (result == expected[i]) {
+            printf(" | PASS\n");
+            passed++;
+        } else {
+            printf(" | FAIL\n");
+        }
+    }
+
+    printf("-----------------------------------------\n");
+    printf("Tests Passed: %d/%d\n", passed, n);
+
+    return 0;
+}
